@@ -1,0 +1,17 @@
+<template>
+    <div class="header">
+        <lightning-icon icon-name="action:new_custom14" alternative-text="Warning!" title="Warning"></lightning-icon>
+        <h1>Order Placement Component</h1>
+    </div>
+    <div class="slds-p-around_sma lgc-bg">
+        <lightning-input class='customerName' value={selectedCustomerName} type="text" label="Customer Name"
+            placeholder="Enter Customer Name" required></lightning-input>
+        <lightning-combobox class='item' name="progress" label="Select Item" value={selectedOption}
+            placeholder="Select an Option" required options={options} onchange={handleChange}></lightning-combobox>
+        <lightning-input class='quantity' value={selectedQuantity} type="text" label="Order Quantity"
+            placeholder="Order Quantity" required></lightning-input>
+        <lightning-button variant="brand" label="Place Order" title="Primary action" onclick={handleClick}
+            class="slds-m-left_x-small"></lightning-button>
+    </div>
+
+</template>

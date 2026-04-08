@@ -1,0 +1,30 @@
+<template>
+    <div style="height: 300px;">
+        <lightning-datatable key-field="Id" data={data} columns={columns} onrowselection={handleRowSelection}>
+        </lightning-datatable>
+    </div>
+    <!-- Summary Section -->
+    <div class="slds-grid slds-gutters slds-m-bottom_medium">
+        <div class="slds-col">
+            <div class="slds-box slds-theme_shade slds-text-align_center">
+                <p>New</p>
+                <h2 class="slds-text-heading_medium">{newCount}</h2>
+            </div>
+        </div>
+        <div class="slds-col">
+            <div class="slds-box slds-theme_shade slds-text-align_center">
+                <p>Working</p>
+                <h2 class="slds-text-heading_medium">{workingCount}</h2>
+            </div>
+        </div>
+        <div class="slds-col">
+            <div class="slds-box slds-theme_shade slds-text-align_center">
+                <p>Escalated</p>
+                <h2 class="slds-text-heading_medium">{escalatedCount}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="slds-m-around--medium" style="width: 30rem;">
+        <c-ps-four-component-two record={record}></c-ps-four-component-two>
+    </div>
+</template>

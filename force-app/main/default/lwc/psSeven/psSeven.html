@@ -1,0 +1,137 @@
+<template>
+    <lightning-button label="View Recently Accessed Contact" onclick={navigateToRecentContact}></lightning-button>
+<br><br>
+    <lightning-button label="Create New Contact" onclick={handleCreateContactClick}></lightning-button>
+<br><br>
+    <div style="height: 300px;">
+        <lightning-datatable key-field="Id" data={contacts} columns={columns} onrowaction={handleRowAction}>
+        </lightning-datatable>
+    </div>
+
+    <template if:true={isEditOption}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Edit Form</h2>
+                </header>
+
+                <!-- modal body start -->
+                <template if:true={recordId}>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <lightning-record-form record-id={recordId} object-api-name='Contact' columns={columnCount}
+                            mode="edit" layout-type="Full" onsuccess={handleSuccess} oncancel={handleCancel}>
+                        </lightning-record-form>
+                    </div>
+                </template>
+
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <template if:true={isViewOption}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+
+            <div class="slds-modal__container">
+
+                <!-- HEADER -->
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">View Contact</h2>
+                </header>
+
+                <!-- BODY -->
+                <div class="slds-modal__content slds-p-around_medium">
+
+                    <template if:true={viewrecords.data}>
+                        <div class="slds-grid slds-wrap">
+
+                            <!-- Column 1 -->
+                            <div class="slds-col slds-size_1-of-2">
+                                <p><b>Name:</b> {viewrecords.data.fields.Name.value}</p>
+                                <p><b>Email:</b> {viewrecords.data.fields.Email.value}</p>
+                                <p><b>Phone:</b> {viewrecords.data.fields.Phone.value}</p>
+                                <p><b>Lead Source:</b> {viewrecords.data.fields.LeadSource.value}</p>
+                            </div>
+
+                            <!-- Column 2 -->
+                            <div class="slds-col slds-size_1-of-2">
+                                <p><b>Account Name:</b> {viewrecords.data.fields.Account.displayValue}</p>
+
+                                <p><b>Title:</b> {viewrecords.data.fields.Title.value}</p>
+                                <p><b>Department:</b> {viewrecords.data.fields.Department.value}</p>
+                                <p><b>City:</b> {viewrecords.data.fields.MailingCity.value}</p>
+                            </div>
+
+                        </div>
+                    </template>
+
+                    <template if:false={viewrecords.data}>
+                        Loading...
+                    </template>
+
+                </div>
+
+                <!-- FOOTER -->
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Close" onclick={handleViewClose}></lightning-button>
+                </footer>
+
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <template if:true={isViewAccount}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+
+            <div class="slds-modal__container">
+
+                <!-- HEADER -->
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">View Account</h2>
+                </header>
+
+                <!-- BODY -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <template if:true={viewAccountrecord}>
+
+                        <div class="slds-grid slds-wrap">
+                            <!-- ACCOUNT_NAME_FIELD,
+ 
+                            <! Column 1 -->
+                            <div class="slds-col slds-size_1-of-2">
+                                <p><b>Account Name:</b> {accName}</p>
+                                <p><b>Account Number:</b> {accNumber}</p>
+                                <p><b>Industry:</b> {accIndustry}</p>
+                                <p><b>Phone:</b> {accPhone}</p>
+                            </div>
+
+                            <!-- Column 2 -->
+                            <!-- <div class="slds-col slds-size_1-of-2">
+                                    <p><b>Account Name:</b> {viewrecords.data.fields.Account.displayValue}</p>
+                                <p><b>Title:</b> {viewrecords.data.fields.Title.value}</p>
+                                    <p><b>Department:</b> {viewrecords.data.fields.Department.value}</p>
+                                    <p><b>City:</b> {viewrecords.data.fields.MailingCity.value}</p>
+                                </div> -->
+
+                        </div>
+                    </template>
+                    <template if:false={viewAccountrecord}>
+                        Loading...
+                    </template>
+
+                </div>
+
+                <!-- FOOTER -->
+                <footer class="slds-modal__footer">
+                    <lightning-button label="Close" onclick={handleViewClose}></lightning-button>
+                </footer>
+
+            </div>
+        </section>
+
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

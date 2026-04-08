@@ -1,0 +1,28 @@
+<template>
+    Hello
+    <br>
+
+    <lightning-button label="Neutral" title="Non-primary action" onclick={handleClick}
+        class="slds-m-left_x-small"></lightning-button>
+
+
+    <template for:each={arr} for:item="item">
+        <p key={item}>{item}</p>
+    </template>
+
+    <template for:each={arrInfo} for:item="item">
+        <!-- printing price nad fruit name -->
+        <!-- <p key={item}>{item.name}-{item.price}</p> -->
+
+        <!-- using button -->
+         <lightning-button key={item} label={item.name} title="Non-primary action" onclick={handleClick}
+        disabled class="slds-m-left_x-small"></lightning-button>
+    </template>
+
+    <template lwc:if={flag}>
+        <c-lifecyclelwc-two></c-lifecyclelwc-two>
+    </template> 
+    <template lwc:else>
+        Button Clicked!!!!!!!!!!!!
+    </template>
+</template>

@@ -1,0 +1,15 @@
+<template>
+    <div class="slds-box">
+     <label> Select Object To Create Record</label><br><br>
+    
+            <lightning-button variant="brand" label="Accounts" title="Primary action" onclick={handleClick}
+               name="Account"  class="accounts  slds-m-around_x-small"></lightning-button>
+            <lightning-button variant="brand" label="Contacts" title="Primary action" onclick={handleClick}
+               name="Contact"  class="contacts  slds-m-around_x-small"></lightning-button>
+            <lightning-button variant="brand" label="Opportunities" title="Primary action" onclick={handleClick}
+               name="Opportunity"  class="opportunities  slds-m-around_x-small"></lightning-button>
+            <lightning-button variant="brand" label="Leads" title="Primary action" onclick={handleClick}
+                name="Lead" class="Lead  slds-m-around_x-small"></lightning-button>
+    </div>
+    {result}
+</template>

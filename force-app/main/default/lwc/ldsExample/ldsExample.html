@@ -1,0 +1,33 @@
+<template>
+
+    <!-- <lightning-record-edit-form object-api-name="Account" fields="Name">
+    </lightning-record-edit-form> -->
+
+    <!-- <lightning-record-form
+    object-api-name={objectApiName}
+    record-id={recordId}
+    fields={fields}
+    >
+</lightning-record-form> -->
+    <!-- 
+    <lightning-record-view-form object-api-name={objectApiName} record-id={recordId}>
+        <template for:each={fields} for:item="f">
+            <lightning-output-field key={f} field-name={f}></lightning-output-field>
+    </template>
+    </lightning-record-view-form> -->
+
+    <!-- <lightning-input class="name" type="text" label="Enter some text"></lightning-input>
+    <lightning-button variant="success" label="Create Account" title="Successful action" onclick={handleClick}
+        class="slds-m-left_x-small"></lightning-button>
+    <lightning-button variant="success" label="Delete Account" title="Successful action" onclick={handleClick1}
+        class="slds-m-left_x-small"></lightning-button> -->
+
+    <!-- creating Datatable -->
+
+
+    <!-- *********************important to mention key-field -->
+    <lightning-button variant="success" label="Delete Accounts" title="Deletion Action" onclick={deleteSelected}
+        class="slds-m-left_x-small"></lightning-button>
+    <lightning-datatable key-field="id" data={data} columns={columns} hide-checkbox-column onrowselection={selected}
+        onrowaction={handleRowAction}>></lightning-datatable>
+</template>

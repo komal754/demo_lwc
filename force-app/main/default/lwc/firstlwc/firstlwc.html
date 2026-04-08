@@ -1,0 +1,64 @@
+<template>
+    <!-- <h1 style="color: aqua; font-size:larger">hello</h1>
+<input type="text"> -->
+
+    <!-- {a} to call the property defined in js -->
+
+    <!-- we need to us  e the class name here to query in js -->
+    <!-- <div style="background-color: cadetblue;" class="slds-box"> -->
+
+
+    <div class="slds-box whiteBox">
+        <!-- using grid component -->
+
+        <!-- // calling another component add '-' where cps letter is there -->
+       {objectJ.FirstName}_{objectJ.SecondName}
+        <div class="slds-grid slds-gutters slds-wrap">
+            <div class="slds-col slds-size_5-of-12">
+                <!-- creating the input fields -->
+                <lightning-input class="firstName" data-id="firstName" data-harshit="firstName" label="Enter first name"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_5-of-12">
+                <lightning-input class="lastName" data-id="lastName" type="text" label="Enter last name" ></lightning-input>
+            </div>
+
+            <div class="slds-col slds-size_4-of-12">
+                <!-- using the input component from salesforce lightning design system  -->
+                <div class="slds-form-element">
+                    <div class="slds-form-element__control">
+                        <input type="text" id="text-input-id-46" placeholder="Grid Item 1" required=""
+                            class="slds-input" />
+                    </div>
+                </div>
+            </div>
+            <div class="slds-col slds-size_4-of-12">
+                <div class="slds-form-element">
+                    <div class="slds-form-element__control">
+                        <input type="text" id="text-input-id-47" placeholder="Grid Item 2" required=""
+                            class="slds-input" />
+                    </div>
+                </div>
+            </div>
+            <div class="slds-col slds-size_4-of-12">
+                <div class="slds-form-element">
+                    <div class="slds-form-element__control">
+                        <input type="text" id="text-input-id-48" placeholder="Grid Item 3" required=""
+                            class="slds-input" />
+                    </div>
+                </div>
+            </div>
+            <div class="slds-col slds-size_12-of-12 slds-p-top_x-small slds-align_absolute-center">
+                <!-- calling the handle function from js  -->
+                <!-- <lightning-button variant="brand" label="Submit" title="Primary action" onclick={handle}
+                    class="slds-m-left_x-small"></lightning-button> -->
+                    <lightning-button variant="brand" label="Submit" title="Primary action" onclick={handleClick}
+                    class="slds-m-left_x-small"></lightning-button>
+            </div>
+            <div class="slds-col slds-size_12-of-12">
+                FullName=> {fullname}
+            </div>
+        </div>
+        <br>
+         <c-second-l-w-c received-data={fullname}></c-second-l-w-c>
+    </div>
+</template>  

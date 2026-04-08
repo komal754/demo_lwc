@@ -1,0 +1,23 @@
+<template>
+
+   <div class="demo-only slds-size_3-of-4">
+      <div class="slds-media slds-media_center">
+         <div class="slds-media__figure">
+            <lightning-icon icon-name="action:new_custom15" alternative-text="Warning!" title="Warning">
+            </lightning-icon>
+         </div>
+         <div class="slds-media__body">
+            <h1 class="slds-text-heading_large slds-text-title_bold">
+               Order Status Dashboard
+            </h1>
+         </div>
+      </div>
+   </div>
+   <br>
+   <div style='display:flex' ><h3>ORDER ID : </h3><span style="text-transform:uppercase">{receivedOrderDetails.OrderId}</span></div><br>
+   <div style='display:flex' ><h3>CUSTOMER NAME : </h3><span style="text-transform:uppercase">{receivedOrderDetails.CustomerName}</span></div><br>
+   <div style='display:flex' ><h3>ITEM : </h3><span style="text-transform:uppercase">{receivedOrderDetails.Item}</span></div><br>
+   <div style='display:flex' ><h3>QUANTITY : </h3><span style="text-transform:uppercase">{receivedOrderDetails.Quantity}</span></div><br>
+   <div style='display:flex' ><h3>STATUS : </h3><span style="text-transform:uppercase">{receivedOrderDetails.Status}</span></div>
+
+</template>

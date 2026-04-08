@@ -1,0 +1,25 @@
+<template>
+   hello
+   <!-- {recordsFromApex} -->
+   <lightning-input class="account" onchange={handleClick} type="text" label="Enter Keyword related To Account Name" ></lightning-input>
+<!-- 
+   <lightning-button variant="neutral" label="Get Records" title="Primary action" onclick={handleClick}
+      class="slds-m-left_x-small"></lightning-button> -->
+   <template for:each={recordsFromApex} for:item="item">
+      <p key={item}>{item.Name}</p>
+   </template>
+
+</template>
+
+<!-- 
+
+Feature @wire Service Imperative Call
+Execution Automatic. Runs when the component loads or dependent parameters change. Manual. Runs only when explicitly
+called (e.g., in a button click handler).
+Reactivity Reactive. Automatically re-provisions data if a reactive parameter (prefixed with $) changes. Non-Reactive.
+Does not automatically refresh; you must call the function again to get new data.
+Caching Uses the Lightning Data Service (LDS) cache. Requires cacheable=true. No automatic caching. Always hits the
+server unless you manually manage state.
+Use Case Best for reading and displaying data. Best for DML operations (insert, update, delete) and user-driven actions.
+Data Structure Returns an object with { data, error } properties. Returns a Promise. The result is the direct return
+value from the Apex method. -->

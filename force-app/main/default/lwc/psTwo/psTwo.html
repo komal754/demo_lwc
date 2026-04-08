@@ -1,0 +1,37 @@
+<template>
+    <div class="slds-box">
+        <div class="slds-box slds-box_small slds-grid slds-gutters ">
+            <lightning-combobox name="Category" label="Category" value={selectedCategory} placeholder="Select Progress"
+                options={categoryOptions} onchange={handleChange} class="slds-col">
+            </lightning-combobox>
+
+            <lightning-combobox name="Price" label="Sort By Price" value={selectedPriceSort} placeholder="Select Progress"
+                options={priceOptions} onchange={handleChange} class="slds-col">
+            </lightning-combobox>
+            <lightning-combobox name="Rating" label="Sort By Rating" value={selectedRatingSort} placeholder="Select Progress"
+                options={ratingOptions} onchange={handleChange} class="slds-col">
+            </lightning-combobox>
+            <lightning-button variant="neutral" label="Apply Filter" title="Primary action" onclick={applyFilter}
+                class="slds-m-left_x-small slds-col"></lightning-button>
+        </div>
+        <div class="slds-box slds-box_small slds-grid slds-gutters slds-wrap ">
+            <template for:each={globalSortedProducts} for:item="product">
+                    <lightning-card key={product.id} title={product.name} class="slds-col slds-size_1-of-3 card-box">
+                        <div class="image-wrapper">
+                            <img src={product.image} class="card-box-image" alt={product.name} />
+                        </div>
+
+                        <p class="slds-p-horizontal_small">{product.description}</p>
+                        <br><strong>Price: </strong>${product.price}
+                        <br> <strong>Stock: </strong>{product.stockStatus}
+                        <br> <strong>Rating: </strong>{product.rating}
+                        <br><lightning-button variant="brand" label="View details" title="Show Information" onclick={handleClick} data-id={product.id}
+                            name="View Details" class="details  slds-m-around_x-small"></lightning-button>
+                    </lightning-card>
+                </template>
+
+        </div>
+    </div>
+
+
+</template>

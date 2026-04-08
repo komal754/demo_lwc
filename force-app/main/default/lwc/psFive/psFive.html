@@ -1,0 +1,19 @@
+<template>
+    <div style="height: 300px;">
+        <div class="slds-p-around_medium lgc-bg slds-grid slds-gutters">
+            <lightning-input type="text" label="Enter search keywords" class="input slds-col slds-size_2-of-4"
+                onchange={handleEvent}></lightning-input>
+            <lightning-combobox name="opportunity-status" label="Status" value={selectedStatus} placeholder="Select Status"
+                options={status} onchange={handleChange}></lightning-combobox>
+
+            <p>Selected value is: {selectedStatus}</p>
+            <lightning-button variant="brand" onclick={changeStatusButton} label="Change Status" title="Primary action"
+            class="slds-col slds-size_1-of-3"></lightning-button>
+        </div>
+        <lightning-button variant="brand" onclick={handleClick} label="Search" title="Primary action"
+            class="slds-col slds-size_1-of-3"></lightning-button>
+        <br>
+        <lightning-datatable key-field="Id" data={data} columns={columns} onrowselection={handleRowSelection}>
+        </lightning-datatable>
+    </div>
+</template>

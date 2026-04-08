@@ -1,0 +1,19 @@
+.slds-box{
+    background-color: white;
+}
+.image-wrapper {
+    height: 150px; /* Set a fixed height for the image area */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8f8f8; /* Optional: light gray background for empty space */
+    overflow: hidden;
+}
+
+.card-box-image {
+    max-height: 100%;
+    max-width: 100%;
+    /* 'contain' ensures the image is NEVER cut off */
+    object-fit: contain; 
+}

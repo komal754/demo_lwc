@@ -1,0 +1,7 @@
+<template>
+    <div>TOTAL ORDERS: {receivedAllOrders.length}</div>
+    <div style="height: 300px;">
+        <lightning-datatable key-field="orderId" data={receivedAllOrders} columns={columns} hide-checkbox-column>
+        </lightning-datatable>
+    </div>
+</template>

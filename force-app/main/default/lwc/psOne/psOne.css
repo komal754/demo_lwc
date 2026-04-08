@@ -1,0 +1,21 @@
+.accounts{
+  --slds-c-button-brand-color-background:#1a39ff;
+  --slds-c-button-brand-color-border:#1a39ff;
+}
+.contacts{
+    --slds-c-button-brand-color-background: #0adb29;
+    --slds-c-button-brand-color-border:#0adb29;
+    
+}
+.opportunities{
+    --slds-c-button-brand-color-background: #e79811;
+    --slds-c-button-brand-color-border:#e79811;
+}
+.leads{ 
+    --slds-c-button-brand-color-background: #ff1c1c;
+    --slds-c-button-brand-color-border:#ff1c1c;
+}
+.slds-box{
+    background-color:white;
+}
+

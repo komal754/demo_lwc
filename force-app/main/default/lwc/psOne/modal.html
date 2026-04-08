@@ -1,0 +1,31 @@
+<template>
+
+
+    <lightning-modal-header label={header}></lightning-modal-header>
+    <lightning-modal-body>
+        <template lwc:if={isConfirmationStep}>
+            <div class="slds-text-align_center">
+                <template for:each={options} for:item="option">
+                    <lightning-button 
+                        class="slds-m-around_x-small" 
+                        key={option.id} 
+                        onclick={handleOptionClick}
+                        data-id={option.id}   
+                        label={option.label}>
+                    </lightning-button>
+                </template>
+            </div>
+        </template>
+
+        <!-- STEP 2: Show 2-Column Record Form -->
+        <template lwc:else>
+            <lightning-record-form
+                object-api-name={objectApiName}
+                layout-type="Full"
+                columns="2"
+                onsuccess={handleSuccess}
+                oncancel={handleCancel}>
+            </lightning-record-form>
+        </template>
+    </lightning-modal-body>
+</template>
